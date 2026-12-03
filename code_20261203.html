@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ios新秀 · 自助网站</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: radial-gradient(circle at 15% 5%, #e8efff 0%, transparent 42%),
+                        radial-gradient(circle at 90% 85%, #e6f4ff 0%, transparent 42%),
+                        linear-gradient(165deg, #ffffff 0%, #f4f6fb 100%);
+            color: #1a1d29; padding: 34px 22px 40px;
+        }
+        .wrap { width: 100%; max-width: 480px; margin: 0 auto; }
+        .profile { display: flex; align-items: center; justify-content: space-between; margin-bottom: 38px; }
+        .profile .left { display: flex; align-items: center; gap: 14px; }
+        .avatar {
+            width: 54px; height: 54px; border-radius: 16px;
+            background: linear-gradient(135deg, #7b8cff, #4fc3ff);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 700; color: #fff;
+            box-shadow: 0 8px 22px rgba(90, 140, 255, 0.25);
+        }
+        .profile .name { font-size: 21px; font-weight: 700; color: #1a1d29; }
+        .profile .en { font-size: 13px; letter-spacing: 2px; opacity: 0.5; margin-top: 2px; }
+        .status {
+            display: flex; align-items: center; gap: 8px; font-size: 14px; opacity: 0.85;
+            padding: 9px 15px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .status .dot { width: 9px; height: 9px; border-radius: 50%; background: #35d07f; box-shadow: 0 0 10px #35d07f; }
+        .eyebrow { font-size: 13px; letter-spacing: 4px; opacity: 0.4; margin-bottom: 14px; }
+        .hero h1 {
+            font-size: 44px; font-weight: 800; letter-spacing: 1px;
+            background: linear-gradient(90deg, #1a1d29, #4a7bd8 60%, #7b8cff);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px;
+        }
+        .hero p { font-size: 16px; line-height: 1.9; opacity: 0.6; }
+        .hero p b { color: #1a1d29; opacity: 0.9; }
+        .cards { margin: 36px 0 22px; display: flex; flex-direction: column; gap: 18px; }
+        .cards a {
+            display: flex; align-items: center; gap: 16px;
+            text-decoration: none; color: #1a1d29;
+            padding: 20px; border-radius: 22px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            animation: rise 0.5s ease both;
+        }
+        .cards a:nth-child(2) { animation-delay: 0.1s; }
+        .cards a:nth-child(3) { animation-delay: 0.2s; }
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        .cards a:hover {
+            transform: translateY(-4px);
+            background: rgba(90, 160, 255, 0.1);
+            border-color: rgba(120, 180, 255, 0.45);
+            box-shadow: 0 12px 28px rgba(60, 130, 255, 0.15);
+        }
+        .cards a:active { transform: scale(0.98); }
+        .cards .icon {
+            flex: 0 0 auto; width: 46px; height: 46px; border-radius: 15px;
+            display: flex; align-items: center; justify-content: center; font-size: 22px;
+            background: rgba(120, 180, 255, 0.15);
+        }
+        .cards .txt { flex: 1; }
+        .cards .title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+        .cards .desc { font-size: 13px; opacity: 0.5; }
+        .cards .arrow { opacity: 0.35; font-size: 20px; }
+        .cards a.primary {
+            background: linear-gradient(135deg, #7b8cff, #4fc3ff);
+            border-color: transparent; color: #fff;
+            box-shadow: 0 14px 32px rgba(79, 150, 255, 0.3);
+        }
+        .cards a.primary .icon { background: rgba(255, 255, 255, 0.2); }
+        .cards a.primary .desc { opacity: 0.8; }
+        .cards a.yellow {
+    background: #fff3c4;
+    border-color: rgba(220, 190, 80, 0.35);
+}
+.cards a.yellow .icon { background: rgba(230, 190, 60, 0.18); }
+.cards a.yellow:hover {
+    background: #ffeeb0;
+    border-color: rgba(220, 190, 80, 0.55);
+    box-shadow: 0 12px 28px rgba(220, 190, 80, 0.2);
+}
+
+        .tags { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+        .tags span { font-size: 14px; opacity: 0.7; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,0.7); border: 1px solid rgba(0,0,0,0.08); }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="profile">
+            <div class="left">
+                <div class="avatar">G</div>
+                <div>
+                    <div class="name">新秀</div>
+                    <div class="en">XINXIU</div>
+                </div>
+            </div>
+            <div class="status"><span class="dot"></span>IOS工具</div>
+        </div>
+
+        <div class="hero">
+            <div class="eyebrow">IOS TOOLS · LICENSE · SUPPORT</div>
+            <h1>新秀.</h1>
+            <p>iOS 工具与卡密授权，<b>长期维护</b>。<br>购买、续期、售后</p>
+        </div>
+
+        <!-- 三个按钮：改 href、标题、小字即可 -->
+        <div class="cards">
+        </a>
+            <a href="https://shop.bromk.cn/shop/jay" class="yellow">
+                <span class="icon">🛒</span>
+                <span class="txt">
+                    <span class="title">自助购卡</span>
+                    <span class="desc">在线下单 · 自动发卡</span>
+                </span>
+                <span class="arrow">›</span>
+            <a href="https://qm.qq.com/q/cZ1muaYcVy" class="primary">
+                <span class="icon">💬</span>
+                <span class="txt">
+                    <span class="title">QQ售后群直达</span>
+                    <span class="desc">联系本人 · 咨询售后</span>
+                </span>
+                <span class="arrow">›</span>
+           
+            </a>
+            <a href="https://xn--vzyr4p.xyz/">
+                <span class="icon">📁</span>
+                <span class="txt">
+                    <span class="title">项目网盘</span>
+                    <span class="desc">资源下载</span>
+                </span>
+                <span class="arrow">›</span>
+            </a>
+        </div>
+
+        <div class="tags">
+            <span>QQ号3751502322</span>    <span>QQ售群431458909</span>
+            
+            <span>自动发货</span>
+        </div>
+    </div>
+</body>
+</html>
