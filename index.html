@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    ios新秀网站
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑",sans-serif;
+        }
+        body{
+            background-color: #111;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 80px;
+        }
+        h1{
+            font-size: 28px;
+            margin-bottom: 50px;
+            color: #ffffff;
+        }
+        .box{
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .btn{
+            display: block;
+            text-align: center;
+            line-height: 60px;
+            background: #222;
+            color: #409eff;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            transition: 0.2s;
+        }
+        .btn:hover{
+            background-color: #409eff;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>自助网站</h1>
+    <div class="box">
+        <!-- 这里可以随便改！想加多少跳转就复制多少行 -->
+        <a href="https://shop.bromk.cn/shop/jay" target="_blank" class="btn">自助购卡</a>
+        <a href="https://www.bilibili.com" target="_blank" class="btn">哔哩哔哩</a>
+        <a href="https://www.qq.com" target="_blank" class="btn">腾讯网</a>
+        <a href="https://weibo.com" target="_blank" class="btn">微博</a>
+    </div>
+</body>
+</html>
